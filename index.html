@@ -109,6 +109,13 @@ a{color:inherit;text-decoration:none}
 @keyframes book{0%,20%{background:color-mix(in srgb,var(--pvc) 12%,#fff)}35%,100%{background:var(--pvc)}}
 .pv-stalls .pin{position:absolute;width:18px;height:18px;border-radius:50% 50% 50% 0;background:var(--pvc);transform:rotate(-45deg) scale(0);top:30%;left:54%;animation:drop 4s ease-in-out infinite;box-shadow:0 4px 10px -2px rgba(59,59,59,.4)}
 @keyframes drop{0%,30%{transform:rotate(-45deg) scale(0)}42%{transform:rotate(-45deg) scale(1.25)}50%,100%{transform:rotate(-45deg) scale(1)}}
+.pv-dental .arch{position:relative;width:45%;max-width:350px;aspect-ratio:2.1;transform:translateY(-11%)}
+.pv-dental .arch i{position:absolute;top:var(--y);left:var(--x);width:14%;aspect-ratio:.9;translate:-50% -50%;rotate:var(--r);border-radius:45% 45% 37% 37%;border:1px solid color-mix(in srgb,var(--pvc) 58%,var(--card));background:linear-gradient(155deg,var(--card),color-mix(in srgb,var(--pvc) 32%,var(--card)));box-shadow:0 8px 18px -8px var(--pvc)}
+.pv-booking .calendar{position:relative;width:29%;max-width:205px;aspect-ratio:1.35;transform:translateY(-11%);border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden;box-shadow:0 13px 26px -16px var(--pvc)}
+.pv-booking .calendar::before{content:"";position:absolute;inset:0 0 auto;height:22%;background:color-mix(in srgb,var(--pvc) 46%,var(--card));border-bottom:1px solid var(--line)}
+.pv-booking .slots{position:absolute;inset:32% 12% 12%;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:8%}
+.pv-booking .slots i{border-radius:3px;background:color-mix(in srgb,var(--pvc) 15%,var(--card))}
+.pv-booking .slots i:nth-child(3),.pv-booking .slots i:nth-child(6),.pv-booking .slots i:nth-child(11){background:color-mix(in srgb,var(--pvc) 72%,var(--card))}
 .pv-ceph svg{width:48%;height:80%}
 .pv-ceph .face{fill:none;stroke:var(--pvc);stroke-width:2;opacity:.55;stroke-dasharray:430;stroke-dashoffset:430;animation:draw 4s ease-in-out infinite}
 .pv-ceph .pt{fill:#fff;stroke:var(--pvc);stroke-width:2.4;r:3.6;opacity:0;transform-box:fill-box;transform-origin:center;animation:land 4s ease-in-out infinite}
@@ -351,6 +358,8 @@ html.dark .av-media{background:linear-gradient(135deg,var(--card),#2b2921)}
 /* status line hero */
 .hero .status{display:flex;align-items:center;gap:9px;font-family:var(--body);font-size:clamp(12.5px,1.35vw,14.5px);color:var(--muted);margin-top:14px}
 .hero .status::before{content:"";width:7px;height:7px;border-radius:50%;background:#2f9e63;flex:none;animation:pulse 2.4s ease-out infinite}
+.hero .hero-cv{margin-top:24px;padding:9px 15px;border:1px solid var(--line);border-radius:6px;color:var(--ink);font-family:var(--body);font-size:14px;text-decoration:none}
+.hero .hero-cv:hover,.hero .hero-cv:focus-visible{border-color:var(--ink);background:var(--card)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,158,99,.45)}70%{box-shadow:0 0 0 9px rgba(47,158,99,0)}100%{box-shadow:0 0 0 0 rgba(47,158,99,0)}}
 /* scrollbar sottile a tema */
 html{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 30%,transparent) transparent}
@@ -432,7 +441,8 @@ body.privacy-open #privacy-view{display:block}
     <h1 data-i18n="hero.title">Software
 Developer</h1>
     <div class="loc" data-i18n="hero.loc">Based in Italy</div>
-    <div class="status" data-i18n="hero.status">CS student @ Politecnico di Milano · open to internships</div>
+    <div class="status" data-i18n="hero.status">Computer Engineering student at Politecnico di Milano · Open to 2027 internships</div>
+    <a class="hero-cv" href="cv-it.pdf?v=20261125" download="CV_Abed_Alrahman_Barakat_Novembre_2026.pdf" data-i18n="about.cv">Download CV (PDF, Italian)</a>
   </header>
 
   <div class="marquee" aria-hidden="true"><div class="mq"><span>Python&nbsp;·&nbsp;Streamlit&nbsp;·&nbsp;pandas&nbsp;·&nbsp;Next.js&nbsp;·&nbsp;Supabase&nbsp;·&nbsp;PostgreSQL&nbsp;·&nbsp;Leaflet&nbsp;·&nbsp;Tailwind&nbsp;·&nbsp;C#&nbsp;·&nbsp;EmguCV&nbsp;·&nbsp;OpenCV&nbsp;·&nbsp;.NET&nbsp;·&nbsp;Java&nbsp;·&nbsp;Swing&nbsp;·&nbsp;RMI&nbsp;·&nbsp;Sockets&nbsp;·&nbsp;Godot&nbsp;·&nbsp;GDScript&nbsp;·&nbsp;</span><span>Python&nbsp;·&nbsp;Streamlit&nbsp;·&nbsp;pandas&nbsp;·&nbsp;Next.js&nbsp;·&nbsp;Supabase&nbsp;·&nbsp;PostgreSQL&nbsp;·&nbsp;Leaflet&nbsp;·&nbsp;Tailwind&nbsp;·&nbsp;C#&nbsp;·&nbsp;EmguCV&nbsp;·&nbsp;OpenCV&nbsp;·&nbsp;.NET&nbsp;·&nbsp;Java&nbsp;·&nbsp;Swing&nbsp;·&nbsp;RMI&nbsp;·&nbsp;Sockets&nbsp;·&nbsp;Godot&nbsp;·&nbsp;GDScript&nbsp;·&nbsp;</span></div></div>
@@ -463,7 +473,9 @@ Developer</h1>
 const PROJECTS=[
  {id:"adaptive-equity-trading-lab",pvc:"#2f7d62",pv:"trade",year:"2025",stack:["Python","Streamlit","pandas","Statistics"],github:"https://github.com/PerfectPoH/adaptive-equity-trading-lab",demo:"https://lab.abedbarakat.me",banner:"media/tradinglab-banner.png"},
  {id:"soresina-mercati",pvc:"#c2532b",pv:"stalls",year:"2025",stack:["Next.js 14","Supabase","PostgreSQL","Leaflet","Tailwind"],github:"https://github.com/PerfectPoH/soresina-mercati",video:"media/soresina-trailer.mp4",banner:"media/mercati-soresina.webp"},
- {id:"cephalometric-landmark-detector",pvc:"#3b6ea5",pv:"ceph",year:"2024–25",stack:["C#","EmguCV","WinForms","OpenCV"],github:"https://github.com/PerfectPoH/cephalometric-landmark-detector",private:true,video:"media/ceph-trailer.mp4",banner:"media/ceph-banner.webp"},
+ {id:"cephalometric-landmark-detector",pvc:"#3b6ea5",pv:"ceph",year:"2024–25",stack:["C#","EmguCV","WinForms","OpenCV"],private:true},
+ {id:"dental3d",pvc:"#517f78",pv:"dental",year:"2026",stack:["Python","C#","STL","3D mesh processing"],private:true},
+ {id:"devceph-integration-hub",pvc:"#795398",pv:"booking",year:"2026",stack:["C#",".NET","REST APIs"],private:true},
  {id:"java-chess-rmi",pvc:"#6b4f8a",pv:"chess",year:"2024",stack:["Java","Swing","Java RMI"],github:"https://github.com/PerfectPoH/java-chess-rmi",video:"media/gambeat-trailer.mp4",banner:"media/gambeat.webp"},
  {id:"java-tic-tac-toe-deluxe",pvc:"#c0922b",pv:"ttt",year:"2024",stack:["Java","Swing","Java Sound"],github:"https://github.com/PerfectPoH/java-tic-tac-toe-deluxe",banner:"media/tictactoe-banner.png",video:"media/tictactoe.mp4",download:"downloads/tictactoe.zip"},
  {id:"pizzeria-ordering-system",pvc:"#b5462f",pv:"pizza",year:"2024",stack:["Java","Swing","Sockets"],github:"https://github.com/PerfectPoH/pizzeria-ordering-system",video:"media/pizzeria-trailer.mp4",banner:"media/pizzeria-banner.webp"},
@@ -473,7 +485,8 @@ const PROJECTS=[
 ];
 const TITLES={
  "adaptive-equity-trading-lab":"Adaptive Equity Trading Lab","soresina-mercati":"Soresina Mercati",
- "cephalometric-landmark-detector":"Cephalometric Landmark Detector","java-chess-rmi":"Java Chess RMI",
+ "cephalometric-landmark-detector":"Cephalometric Landmark Detector",
+ "dental3d":"Dental3D","devceph-integration-hub":"DevCeph Integration Hub","java-chess-rmi":"Java Chess RMI",
  "java-tic-tac-toe-deluxe":"Tic Tac Toe Deluxe","pizzeria-ordering-system":"Pizzeria Ordering System",
  "billys-adventure-godot-platformer":"Billy's Adventure",
  "dotnet-token-generator-api":".NET Token Generator API","csharp-matrix-lab":"C# Matrix Lab"
@@ -482,7 +495,7 @@ const TITLES={
 const T={};
 T.en={_name:"EN",
  nav:{work:"Work",about:"About"},
- hero:{eyebrow:"Abed Barakat",title:"Software\nDeveloper",loc:"Based in Italy",scroll:"Work",status:"CS student @ Politecnico di Milano · open to internships"},
+ hero:{eyebrow:"Abed Barakat",title:"Software\nDeveloper",loc:"Based in Italy",scroll:"Work",status:"Computer Engineering student at Politecnico di Milano · Open to 2027 internships"},
  contact:{kicker:"Get in touch",title:"Have an internship or a project in mind?",
   awake:"It's {t} for me — probably awake, write me now.",asleep:"It's {t} for me — probably asleep, I'll reply in the morning."},
  privacy:{title:"Privacy",updated:"Last updated: July 7, 2026",sections:[
@@ -492,13 +505,12 @@ T.en={_name:"EN",
   ["Fonts & assets","All fonts and media are served directly from this domain. No request is made to third-party CDNs while you browse."],
   ["Contact","If you email me, the data you provide is used only to reply to you and is not shared with anyone."],
   ["Your rights","Under the GDPR you can request access, rectification or deletion of any personal data concerning you by writing to abed@abedbarakat.me."]]},
- about:{heading:"About",focusLabel:"Focus",langLabel:"Languages",contactLabel:"Get in touch",cv:"Download CV (PDF)",
-  body:["I'm a developer who cares more about what survives scrutiny than what looks good in a demo.",
-  "Based in Crema, Italy and studying Computer Science at Politecnico di Milano, I work across quantitative research, full-stack web, computer vision and classic systems programming — from a multiplayer chess engine to a civic booking platform running for a real local organization.",
-  "What ties it together is engineering discipline: reproducible experiments, database-level integrity, honest evaluation and clean architecture. I like problems where the hard part isn't making something work once, but making it hold up."],
+ about:{heading:"About",focusLabel:"Focus",langLabel:"Languages",contactLabel:"Get in touch",cv:"Download CV (PDF, Italian)",
+  body:["I study Computer Engineering at Politecnico di Milano’s Cremona campus and work as a freelance software developer with Outside Format on cephalometric image analysis, dental 3D models and API integrations.",
+   "I built a REST API and an email application during my internship at Myco. In November 2026 I reached the final of the Milano Agentic City Hackathon."],
   focus:["Quantitative & ML research","Full-stack web (Next.js, Supabase)","Computer vision (C# / EmguCV)","Systems & networking (Java RMI, sockets)","Game development (Godot)","APIs & backends (.NET)"],
   langs:"Arabic (native) · English (B2) · Italian · German · learning Mandarin"},
- ui:{back:"All work",viewGithub:"View on GitHub",liveDemo:"Live demo",privateRepo:"Private — available on request",
+ ui:{back:"All work",viewGithub:"View on GitHub",liveDemo:"Live demo",privateRepo:"Private project",
   role:"Role",year:"Year",context:"Context",stack:"Stack",highlights:"Highlights",nextProject:"Next project",otherWork:"Other work"},
  footer:{credit:"Designed & built by Abed Barakat — 2026"},
  p:{
@@ -511,6 +523,12 @@ T.en={_name:"EN",
   "cephalometric-landmark-detector":{cat:"Computer Vision",role:"Research & engineering",context:"Research prototype",
    desc:["A classical computer-vision pipeline that detects cephalometric landmarks on profile X-rays, paired with a statistical shape model and a proper MRE/SDR evaluation harness.","The focus is instrumentation: labeled data, metrics and error analysis rather than a flattering demo."],
    hi:["Custom convolution & contour pipeline","Procrustes shape model for hard landmarks","MRE / SDR evaluation over labeled data"]},
+  "dental3d":{cat:"3D Geometry",role:"Software development",context:"Client project · in development",
+   desc:["A workflow for processing dental arches from STL scans. An interactive editor lets the operator refine tooth segmentation and margins.","Individual teeth can be inspected and positioned in 3D, then exported as STL."],
+   hi:["Dental arch segmentation","Interactive mesh and margin editing","Tooth positioning and STL export"]},
+  "devceph-integration-hub":{cat:"API Integration",role:"Backend development",context:"Client project · prototype",
+   desc:["A prototype that connects a dental practice calendar to external booking services. A simulated client checks availability and sends appointment requests through a shared API.","The complete flow was tested using a simulated calendar and synthetic appointments."],
+   hi:["Availability checks and appointment requests","Shared API for booking services","End-to-end demo with synthetic data"]},
   "java-chess-rmi":{cat:"Distributed Systems",role:"Solo developer",context:"School project",
    desc:["A desktop chess application with a hand-built rules engine — legal moves per piece, check / checkmate detection and castling — synchronized between two players over Java RMI.","Board versioning lets clients refresh only when the remote state actually changes."],
    hi:["Full chess rules engine from scratch","RMI server owns the shared game state","Legal-move highlighting & castling"]},
@@ -535,7 +553,7 @@ const LANG_ORDER=["en","it","de","ar","ch"];
 <script id="i18n-extra">
 T.it={_name:"IT",
  nav:{work:"Lavori",about:"Chi sono"},
- hero:{eyebrow:"Abed Barakat",title:"Sviluppatore\nSoftware",loc:"Con base in Italia",scroll:"Lavori",status:"Studente di Informatica @ Politecnico di Milano · disponibile per stage"},
+ hero:{eyebrow:"Abed Barakat",title:"Sviluppatore\nSoftware",loc:"Con base in Italia",scroll:"Lavori",status:"Ingegneria Informatica al Politecnico di Milano · Disponibile per stage 2027"},
  contact:{kicker:"Contattami",title:"Hai uno stage o un progetto in mente?",
   awake:"Da me sono le {t} — probabilmente sono sveglio, scrivimi pure.",asleep:"Da me sono le {t} — probabilmente dormo, rispondo domattina."},
  privacy:{title:"Privacy",updated:"Ultimo aggiornamento: 7 luglio 2026",sections:[
@@ -546,12 +564,11 @@ T.it={_name:"IT",
   ["Contatti","Se mi scrivi via email, i dati che fornisci vengono usati solo per risponderti e non sono condivisi con nessuno."],
   ["I tuoi diritti","Ai sensi del GDPR puoi chiedere accesso, rettifica o cancellazione dei dati personali che ti riguardano scrivendo a abed@abedbarakat.me."]]},
  about:{heading:"Chi sono",focusLabel:"Aree",langLabel:"Lingue",contactLabel:"Contatti",cv:"Scarica il CV (PDF)",
-  body:["Sono uno sviluppatore a cui interessa più ciò che regge alla prova dei fatti che ciò che fa scena in una demo.",
-  "Vivo a Crema e studio Informatica al Politecnico di Milano. Lavoro tra ricerca quantitativa, web full-stack, visione artificiale e programmazione di sistema classica — da un motore di scacchi multiplayer a una piattaforma di prenotazioni civica usata da un'organizzazione locale reale.",
-  "A tenere insieme tutto è la disciplina ingegneristica: esperimenti riproducibili, integrità a livello di database, valutazioni oneste e architetture pulite. Mi piacciono i problemi in cui la parte difficile non è farli funzionare una volta, ma farli reggere nel tempo."],
+  body:["Studio Ingegneria Informatica al Politecnico di Milano, polo di Cremona. Collaboro come sviluppatore freelance con Outside Format su analisi cefalometrica, modelli dentali 3D e integrazioni via API.",
+   "Durante il tirocinio con Myco ho realizzato un’API REST e un’applicazione per l’invio di e-mail. A novembre 2026 sono arrivato in finale al Milano Agentic City Hackathon."],
   focus:["Ricerca quantitativa e ML","Web full-stack (Next.js, Supabase)","Visione artificiale (C# / EmguCV)","Sistemi e reti (Java RMI, socket)","Sviluppo di videogiochi (Godot)","API e backend (.NET)"],
   langs:"Arabo (madrelingua) · Inglese (B2) · Italiano · Tedesco · sto imparando il mandarino"},
- ui:{back:"Tutti i lavori",viewGithub:"Vedi su GitHub",liveDemo:"Demo live",privateRepo:"Privato — disponibile su richiesta",
+ ui:{back:"Tutti i lavori",viewGithub:"Vedi su GitHub",liveDemo:"Demo live",privateRepo:"Progetto privato",
   role:"Ruolo",year:"Anno",context:"Contesto",stack:"Tecnologie",highlights:"In evidenza",nextProject:"Progetto successivo",otherWork:"Altri lavori"},
  footer:{credit:"Progettato e sviluppato da Abed Barakat — 2026"},
  p:{
@@ -564,6 +581,12 @@ T.it={_name:"IT",
   "cephalometric-landmark-detector":{cat:"Visione artificiale",role:"Ricerca e ingegneria",context:"Prototipo di ricerca",
    desc:["Una pipeline classica di visione artificiale che rileva i punti di repere cefalometrici su radiografie di profilo, affiancata da un modello statistico di forma e da un sistema di valutazione MRE/SDR.","Il focus è la strumentazione: dati etichettati, metriche e analisi degli errori, più che una demo d'effetto."],
    hi:["Pipeline custom di convoluzione e contorni","Modello di forma Procrustes per i punti difficili","Valutazione MRE / SDR su dati etichettati"]},
+  "dental3d":{cat:"Geometria 3D",role:"Sviluppo software",context:"Progetto su incarico · in sviluppo",
+   desc:["Un flusso per elaborare le scansioni STL delle arcate dentali. Un editor interattivo permette di correggere la segmentazione e i margini dentali.","I denti possono essere controllati e posizionati singolarmente in 3D, quindi esportati in STL."],
+   hi:["Segmentazione delle arcate dentali","Correzione interattiva di mesh e margini","Posizionamento dei denti ed esportazione STL"]},
+  "devceph-integration-hub":{cat:"Integrazione API",role:"Sviluppo backend",context:"Progetto su incarico · prototipo",
+   desc:["Un prototipo che collega l’agenda di uno studio dentistico a servizi di prenotazione esterni. Un client simulato legge le disponibilità e invia richieste di appuntamento tramite un’API comune.","Il flusso completo è stato provato con un’agenda simulata e appuntamenti sintetici."],
+   hi:["Lettura delle disponibilità e richieste di appuntamento","API comune per i servizi di prenotazione","Demo end-to-end con dati sintetici"]},
   "java-chess-rmi":{cat:"Sistemi distribuiti",role:"Sviluppatore (solo)",context:"Progetto scolastico",
    desc:["Un'applicazione di scacchi desktop con un motore di regole scritto a mano — mosse legali per ogni pezzo, rilevamento di scacco / scacco matto e arrocco — sincronizzata tra due giocatori tramite Java RMI.","Il versionamento della scacchiera fa aggiornare i client solo quando lo stato remoto cambia davvero."],
    hi:["Motore completo delle regole degli scacchi da zero","Il server RMI possiede lo stato condiviso","Evidenziazione delle mosse legali e arrocco"]},
@@ -585,16 +608,15 @@ T.it={_name:"IT",
  }};
 T.de={_name:"DE",
  nav:{work:"Arbeiten",about:"Über mich"},
- hero:{eyebrow:"Abed Barakat",title:"Software-\nEntwickler",loc:"Mit Sitz in Italien",scroll:"Arbeiten",status:"Informatik-Student @ Politecnico di Milano · offen für Praktika"},
+ hero:{eyebrow:"Abed Barakat",title:"Software-\nEntwickler",loc:"Mit Sitz in Italien",scroll:"Arbeiten",status:"Technische Informatik am Politecnico di Milano · Offen für Praktika 2027"},
  contact:{kicker:"Kontakt",title:"Ein Praktikum oder ein Projekt im Kopf?",
   awake:"Bei mir ist es {t} — wahrscheinlich bin ich wach, schreib mir.",asleep:"Bei mir ist es {t} — wahrscheinlich schlafe ich, Antwort kommt am Morgen."},
- about:{heading:"Über mich",focusLabel:"Schwerpunkte",langLabel:"Sprachen",contactLabel:"Kontakt",cv:"Lebenslauf (PDF)",
-  body:["Ich bin ein Entwickler, dem wichtiger ist, was einer Prüfung standhält, als was in einer Demo gut aussieht.",
-  "Ich lebe in Crema, Italien, und studiere Informatik am Politecnico di Milano. Ich arbeite zwischen quantitativer Forschung, Full-Stack-Web, Computer Vision und klassischer Systemprogrammierung — von einer Multiplayer-Schach-Engine bis zu einer kommunalen Buchungsplattform, die für eine echte lokale Organisation läuft.",
-  "Was alles zusammenhält, ist ingenieurmäßige Disziplin: reproduzierbare Experimente, Integrität auf Datenbankebene, ehrliche Auswertung und saubere Architektur. Ich mag Probleme, bei denen das Schwierige nicht ist, etwas einmal zum Laufen zu bringen, sondern dass es standhält."],
+ about:{heading:"Über mich",focusLabel:"Schwerpunkte",langLabel:"Sprachen",contactLabel:"Kontakt",cv:"Lebenslauf (PDF, Italienisch)",
+  body:["Ich studiere Technische Informatik am Politecnico di Milano in Cremona. Bei Outside Format arbeite ich freiberuflich an kephalometrischer Bildanalyse, dentalen 3D-Modellen und API-Integrationen.",
+   "Während meines Praktikums bei Myco entwickelte ich eine REST-API und eine Anwendung zum E-Mail-Versand. Im November 2026 erreichte ich das Finale des Milano Agentic City Hackathon."],
   focus:["Quantitative & ML-Forschung","Full-Stack-Web (Next.js, Supabase)","Computer Vision (C# / EmguCV)","Systeme & Netzwerke (Java RMI, Sockets)","Spieleentwicklung (Godot)","APIs & Backends (.NET)"],
   langs:"Arabisch (Muttersprache) · Englisch (B2) · Italienisch · Deutsch · lernt Mandarin"},
- ui:{back:"Alle Arbeiten",viewGithub:"Auf GitHub ansehen",liveDemo:"Live-Demo",privateRepo:"Privat — auf Anfrage verfügbar",
+ ui:{back:"Alle Arbeiten",viewGithub:"Auf GitHub ansehen",liveDemo:"Live-Demo",privateRepo:"Privates Projekt",
   role:"Rolle",year:"Jahr",context:"Kontext",stack:"Stack",highlights:"Highlights",nextProject:"Nächstes Projekt",otherWork:"Weitere Arbeiten"},
  footer:{credit:"Gestaltet & entwickelt von Abed Barakat — 2026"},
  p:{
@@ -607,6 +629,12 @@ T.de={_name:"DE",
   "cephalometric-landmark-detector":{cat:"Computer Vision",role:"Forschung & Engineering",context:"Forschungsprototyp",
    desc:["Eine klassische Computer-Vision-Pipeline, die kephalometrische Landmarken auf Profil-Röntgenbildern erkennt, kombiniert mit einem statistischen Formmodell und einer MRE/SDR-Auswertung.","Im Mittelpunkt steht die Instrumentierung: gelabelte Daten, Metriken und Fehleranalyse statt einer schmeichelhaften Demo."],
    hi:["Eigene Faltungs- & Kontur-Pipeline","Procrustes-Formmodell für schwierige Landmarken","MRE / SDR-Auswertung über gelabelte Daten"]},
+  "dental3d":{cat:"3D-Geometrie",role:"Softwareentwicklung",context:"Auftragsprojekt · in Entwicklung",
+   desc:["Ein Workflow zur Verarbeitung von Zahnbögen aus STL-Scans. Ein interaktiver Editor erlaubt die Korrektur der Segmentierung und der Zahnkonturen.","Einzelne Zähne lassen sich in 3D prüfen, positionieren und als STL exportieren."],
+   hi:["Segmentierung von Zahnbögen","Interaktive Korrektur von Mesh und Konturen","Positionierung der Zähne und STL-Export"]},
+  "devceph-integration-hub":{cat:"API-Integration",role:"Backend-Entwicklung",context:"Auftragsprojekt · Prototyp",
+   desc:["Ein Prototyp zur Anbindung externer Buchungsdienste an den Kalender einer Zahnarztpraxis. Ein simulierter Client fragt freie Termine ab und sendet Buchungsanfragen über eine gemeinsame API.","Der gesamte Ablauf wurde mit einem simulierten Kalender und synthetischen Termindaten getestet."],
+   hi:["Verfügbarkeit prüfen und Termine anfragen","Gemeinsame API für Buchungsdienste","End-to-End-Demo mit synthetischen Daten"]},
   "java-chess-rmi":{cat:"Verteilte Systeme",role:"Alleiniger Entwickler",context:"Schulprojekt",
    desc:["Eine Desktop-Schach-Anwendung mit einer selbst gebauten Regel-Engine — legale Züge je Figur, Schach- / Schachmatt-Erkennung und Rochade — synchronisiert zwischen zwei Spielern über Java RMI.","Brett-Versionierung lässt Clients nur aktualisieren, wenn sich der entfernte Zustand wirklich ändert."],
    hi:["Vollständige Schach-Regel-Engine von Grund auf","RMI-Server besitzt den geteilten Spielzustand","Hervorhebung legaler Züge & Rochade"]},
@@ -628,16 +656,15 @@ T.de={_name:"DE",
  }};
 T.ar={_name:"ع",
  nav:{work:"الأعمال",about:"نبذة"},
- hero:{eyebrow:"عبد الرحمن بركات",title:"مُطوِّر\nبرمجيات",loc:"مقيم في إيطاليا",scroll:"الأعمال",status:"طالب علوم حاسوب في بوليتكنيكو دي ميلانو · متاح للتدريب"},
+ hero:{eyebrow:"عبد الرحمن بركات",title:"مُطوِّر\nبرمجيات",loc:"مقيم في إيطاليا",scroll:"الأعمال",status:"هندسة الحاسوب في بوليتكنيكو دي ميلانو · متاح للتدريب في ٢٠٢٧"},
  contact:{kicker:"تواصل معي",title:"لديك تدريب أو مشروع في ذهنك؟",
   awake:"الساعة عندي {t} — على الأغلب مستيقظ، راسلني الآن.",asleep:"الساعة عندي {t} — على الأغلب نائم، سأرد في الصباح."},
- about:{heading:"نبذة عني",focusLabel:"المجالات",langLabel:"اللغات",contactLabel:"تواصل معي",cv:"السيرة الذاتية (PDF)",
-  body:["أنا مُطوِّر يهمّه ما يصمد أمام التدقيق أكثر ممّا يبدو جميلًا في عرضٍ سريع.",
-  "أعيش في كريما بإيطاليا وأدرس علوم الحاسوب في بوليتكنيكو دي ميلانو. أعمل بين الأبحاث الكمّية، والوِب المتكامل، والرؤية الحاسوبية، وبرمجة الأنظمة الكلاسيكية — من محرّك شطرنج متعدّد اللاعبين إلى منصّة حجوزات مدنية تعمل لمنظّمة محلّية حقيقية.",
-  "ما يجمع ذلك كلّه هو الانضباط الهندسي: تجارب قابلة للتكرار، وسلامة على مستوى قاعدة البيانات، وتقييم صادق، وبنية نظيفة. تستهويني المشكلات التي لا تكمن صعوبتها في تشغيل الشيء مرّة واحدة، بل في جعله يصمد."],
+ about:{heading:"نبذة عني",focusLabel:"المجالات",langLabel:"اللغات",contactLabel:"تواصل معي",cv:"السيرة الذاتية (PDF بالإيطالية)",
+  body:["أدرس هندسة الحاسوب في بوليتكنيكو دي ميلانو، في حرم كريمونا. أعمل مطوّرًا مستقلًا مع Outside Format على تحليل الصور السيفالومترية ونماذج الأسنان ثلاثية الأبعاد وتكامل واجهات البرمجة.",
+   "خلال تدريبي في Myco طوّرت واجهة REST وتطبيقًا لإرسال البريد الإلكتروني. وفي نوفمبر ٢٠٢٦ وصلت إلى نهائي Milano Agentic City Hackathon."],
   focus:["الأبحاث الكمّية وتعلّم الآلة","وِب متكامل (Next.js، Supabase)","الرؤية الحاسوبية (C# / EmguCV)","الأنظمة والشبكات (Java RMI، المقابس)","تطوير الألعاب (Godot)","واجهات API والخلفيات (.NET)"],
   langs:"العربية (لغة أم) · الإنجليزية (B2) · الإيطالية · الألمانية · أتعلّم الماندرين"},
- ui:{back:"كل الأعمال",viewGithub:"عرض على GitHub",liveDemo:"عرض حي",privateRepo:"خاص — متاح عند الطلب",
+ ui:{back:"كل الأعمال",viewGithub:"عرض على GitHub",liveDemo:"عرض حي",privateRepo:"مشروع خاص",
   role:"الدور",year:"السنة",context:"السياق",stack:"التقنيات",highlights:"أبرز النقاط",nextProject:"المشروع التالي",otherWork:"أعمال أخرى"},
  footer:{credit:"تصميم وتطوير عبد الرحمن بركات — 2026"},
  p:{
@@ -650,6 +677,12 @@ T.ar={_name:"ع",
   "cephalometric-landmark-detector":{cat:"رؤية حاسوبية",role:"بحث وهندسة",context:"نموذج بحثي أوّلي",
    desc:["خطّ معالجة رؤية حاسوبية كلاسيكي يكتشف معالم القياس القحفي على صور أشعة جانبية، مع نموذج شكل إحصائي وأداة تقييم بمقياسَي MRE/SDR.","التركيز على القياس: بيانات موسومة، ومقاييس، وتحليل أخطاء، لا مجرّد عرض جذّاب."],
    hi:["خطّ التفاف ومعالجة كفافٍ مخصّص","نموذج شكل Procrustes للمعالم الصعبة","تقييم MRE / SDR على بيانات موسومة"]},
+  "dental3d":{cat:"هندسة ثلاثية الأبعاد",role:"تطوير برمجيات",context:"مشروع لعميل · قيد التطوير",
+   desc:["يعالج المشروع الأقواس السنية من ملفات STL. يتيح محرر تفاعلي تصحيح التقسيم وحدود الأسنان.","يمكن فحص كل سن وتغيير موضعه في العرض ثلاثي الأبعاد، ثم تصدير النموذج بصيغة STL."],
+   hi:["تقسيم الأقواس السنية","تصحيح تفاعلي للشبكات وحدود الأسنان","تغيير مواضع الأسنان وتصدير STL"]},
+  "devceph-integration-hub":{cat:"تكامل واجهات البرمجة",role:"تطوير الخادم",context:"مشروع لعميل · نموذج أولي",
+   desc:["نموذج أولي يربط جدول مواعيد عيادة أسنان بخدمات الحجز الخارجية. يستعلم تطبيق محاكى عن المواعيد المتاحة ويرسل طلبات الحجز عبر واجهة مشتركة.","اختُبر التدفق الكامل باستخدام جدول مواعيد محاكى وبيانات اصطناعية."],
+   hi:["الاستعلام عن المواعيد وطلب الحجز","واجهة مشتركة لخدمات الحجز","عرض تجريبي ببيانات اصطناعية"]},
   "java-chess-rmi":{cat:"أنظمة موزّعة",role:"مطوّر منفرد",context:"مشروع دراسي",
    desc:["تطبيق شطرنج مكتبي بمحرّك قواعد مبنيٍّ يدويًا — حركات قانونية لكل قطعة، وكشف الكش / كش مات، والتبييت — مع مزامنة بين لاعبَين عبر Java RMI.","إصدارات الرقعة تجعل العملاء يحدّثون فقط عند تغيّر الحالة البعيدة فعلًا."],
    hi:["محرّك قواعد شطرنج كامل من الصفر","خادم RMI يملك حالة اللعبة المشتركة","إبراز الحركات القانونية والتبييت"]},
@@ -671,16 +704,15 @@ T.ar={_name:"ع",
  }};
 T.ch={_name:"CH",
  nav:{work:"Projäkt",about:"Über mi"},
- hero:{eyebrow:"Abed Barakat",title:"Software-\nEntwickler",loc:"Dehei z Italie",scroll:"Projäkt",status:"Informatik-Student am Politecnico di Milano · offe für Praktika"},
+ hero:{eyebrow:"Abed Barakat",title:"Software-\nEntwickler",loc:"Dehei z Italie",scroll:"Projäkt",status:"Technischi Informatik am Politecnico di Milano · Offe für Praktika 2027"},
  contact:{kicker:"Kontakt",title:"Es Praktikum oder es Projäkt im Chopf?",
   awake:"Bi mir isch es {t} — wahrschiinlich bin i wach, schriib mer.",asleep:"Bi mir isch es {t} — wahrschiinlich schlaf i, Antwort chunt am Morge."},
- about:{heading:"Über mi",focusLabel:"Schwerpünkt",langLabel:"Sproche",contactLabel:"Kontakt",cv:"Läbeslauf (PDF)",
-  body:["Ich bi en Entwickler wo s wichtiger findet, was ere Prüefig standhaltet, als was i ere Demo guet ussäät.",
-  "Ich läbe z Crema z Italie und studier Informatik am Politecnico di Milano. Ich schaffe zwüsche quantitativer Forschig, Full-Stack-Web, Computer Vision und klassischer Systemprogrammierig — vo ere Multiplayer-Schach-Engine bis zu ere kommunale Buechigs-Plattform wo für e echti lokali Organisation lauft.",
-  "Was alles zämehebt, isch ingenieurmässigi Disziplin: reproduzierbari Experimänt, Integrität uf Datebank-Ebeni, ehrlichi Uswertig und suuberi Architektur. Ich ha gärn Probleem, wo s Schwierige nöd isch, öppis eimal zum Laufe z bringe, sondern dass es standhaltet."],
+ about:{heading:"Über mi",focusLabel:"Schwerpünkt",langLabel:"Sproche",contactLabel:"Kontakt",cv:"Läbeslauf (PDF, Italienisch)",
+  body:["Ich studiere Technischi Informatik am Politecnico di Milano in Cremona. Bi Outside Format schaffi freiberueflich a kephalometrischer Bildanalyse, 3D-Zahnmödell und API-Integratione.",
+   "Im Praktikum bi Myco hani e REST-API und e Aawändig fürs Verschicke vo E-Mails entwickelt. Im November 2026 bini bim Milano Agentic City Hackathon is Finale cho."],
   focus:["Quantitativi & ML-Forschig","Full-Stack-Web (Next.js, Supabase)","Computer Vision (C# / EmguCV)","Systeem & Netzwärch (Java RMI, Sockets)","Spielentwicklig (Godot)","APIs & Backends (.NET)"],
   langs:"Arabisch (Muetersproch) · Änglisch (B2) · Italienisch · Dütsch · lernt grad Mandarin"},
- ui:{back:"Alli Projäkt",viewGithub:"Uf GitHub aaluege",liveDemo:"Live-Demo",privateRepo:"Privat — uf Aafrog verfüegbar",
+ ui:{back:"Alli Projäkt",viewGithub:"Uf GitHub aaluege",liveDemo:"Live-Demo",privateRepo:"Privats Projäkt",
   role:"Rolle",year:"Jahr",context:"Kontext",stack:"Stack",highlights:"Highlights",nextProject:"Nächschts Projäkt",otherWork:"Anderi Arbeite"},
  footer:{credit:"Gstaltet & buut vom Abed Barakat — 2026"},
  p:{
@@ -693,6 +725,12 @@ T.ch={_name:"CH",
   "cephalometric-landmark-detector":{cat:"Computer Vision",role:"Forschig & Engineering",context:"Forschigs-Prototyp",
    desc:["E klassischi Computer-Vision-Pipeline wo kephalometrischi Landmarke uf Profil-Röntgebilder erkennt, kombiniert mit eme statistische Form-Modäll und ere MRE/SDR-Uswertig.","Im Zentrum staht d Instrumentierig: gelabeleti Date, Metrike und Fähler-Analyse statt ere schöne Demo."],
    hi:["Eigeni Faltigs- & Kontur-Pipeline","Procrustes-Form-Modäll für schwierigi Landmarke","MRE / SDR-Uswertig über gelabeleti Date"]},
+  "dental3d":{cat:"3D-Geometrie",role:"Software-Entwicklig",context:"Uftragsprojäkt · i Entwicklig",
+   desc:["En Workflow für Zahnböge us STL-Scans. Mit em interaktive Editor laht sich d Segmentierig und d Zahnkontur korrigiere.","Mer cha einzelni Zäh i 3D prüefe, positioniere und als STL exportiere."],
+   hi:["Segmentierig vo Zahnböge","Interaktivi Korrektur vo Mesh und Konture","Zäh positioniere und STL exportiere"]},
+  "devceph-integration-hub":{cat:"API-Integration",role:"Backend-Entwicklig",context:"Uftragsprojäkt · Prototyp",
+   desc:["En Prototyp, wo d Agenda vo ere Zahnarztpraxis mit externe Buechigsdienst verbindet. En simulierete Client fragt freii Termin ab und schickt Aafroge über e gmeinsami API.","De ganzi Ablauf isch mit ere simulierte Agenda und synthetische Termine testet worde."],
+   hi:["Freii Termin abfrage und Buechige aafrage","Gmeinsami API für Buechigsdienst","End-to-End-Demo mit synthetische Date"]},
   "java-chess-rmi":{cat:"Verteilti Systeem",role:"Eilige Entwickler",context:"Schuelprojäkt",
    desc:["E Desktop-Schach-App mit ere sälber buute Regle-Engine — legali Züg pro Figur, Schach- / Schachmatt-Erkennig und Rochade — synchronisiert zwüsche zwei Spieler über Java RMI.","Brett-Versionierig laht d Clients nur aktualisiere, wenn sich de Remote-Zuestand würkli änderet."],
    hi:["Kompletti Schach-Regle-Engine vo Grund uf","RMI-Server bsitzt de gmeinsam Spilzuestand","Hervorhebig vo legale Züg & Rochade"]},
@@ -725,6 +763,13 @@ function preview(p){
     +'<path class="ln" d="M8,96 L46,70 L84,82 L120,40 L160,56 L192,18"/><circle class="dot" cx="192" cy="18"/></svg></div>';
   case"stalls":return '<div class="pv pv-stalls" style="--pvc:'+c+'"><div class="pv-bg"></div><div class="pv-grain"></div>'
     +'<div class="map">'+Array.from({length:15},(_,i)=>'<div class="cell '+([1,2,6,7,8,12].includes(i)?"b":"")+'" style="--i:'+i+'"></div>').join("")+'<div class="pin"></div></div></div>';
+  case"dental":{
+    const arch=[[8,75,-46],[20,49,-32],[34,29,-17],[49,21,-3],[64,29,15],[78,49,31],[91,75,46]];
+    return '<div class="pv pv-dental" aria-hidden="true" style="--pvc:'+c+'"><div class="pv-bg"></div><div class="pv-grain"></div>'
+      +'<div class="arch">'+arch.map(([x,y,r])=>'<i style="--x:'+x+'%;--y:'+y+'%;--r:'+r+'deg"></i>').join("")+'</div></div>';
+  }
+  case"booking":return '<div class="pv pv-booking" aria-hidden="true" style="--pvc:'+c+'"><div class="pv-bg"></div><div class="pv-grain"></div>'
+    +'<div class="calendar"><div class="slots">'+'<i></i>'.repeat(12)+'</div></div></div>';
   case"ceph":return '<div class="pv pv-ceph" style="--pvc:'+c+'"><div class="pv-bg"></div><div class="pv-grain"></div><div class="scan"></div>'
     +'<svg viewBox="0 0 120 120"><path class="face" d="M78,16 C58,12 40,26 38,48 C36,60 28,60 30,70 C31,77 40,74 40,80 C40,90 50,96 50,104 L82,104 C84,86 92,70 90,52 C88,34 92,22 78,16 Z"/>'
     +'<line class="lk" x1="40" y1="48" x2="50" y2="80"/><line class="lk" x1="50" y1="80" x2="82" y2="104"/><line class="lk" x1="40" y1="48" x2="78" y2="16"/>'
@@ -804,7 +849,7 @@ function renderAboutView(){
   +'<div class="av-meta">'
   +'<div class="blk av-rev" style="--d:.5s"><div class="lbl">'+A.focusLabel+'</div><ul>'+(A.focus||[]).map(f=>'<li>'+f+'</li>').join("")+'</ul></div>'
   +'<div class="blk av-rev" style="--d:.58s"><div class="lbl">'+A.langLabel+'</div><div class="langline">'+A.langs+'</div></div>'
-  +'<div class="blk av-rev" style="--d:.66s"><div class="lbl">'+A.contactLabel+'</div><div class="av-links"><a class="av-link" href="https://github.com/PerfectPoH" target="_blank" rel="noopener">GitHub</a><a class="av-link" href="mailto:abed@abedbarakat.me">Email</a><a class="av-link" href="'+(lang==="it"?"cv-it.pdf":"cv-en.pdf")+'" download>'+(A.cv||"CV (PDF)")+'</a></div></div>'
+  +'<div class="blk av-rev" style="--d:.66s"><div class="lbl">'+A.contactLabel+'</div><div class="av-links"><a class="av-link" href="https://github.com/PerfectPoH" target="_blank" rel="noopener">GitHub</a><a class="av-link" href="mailto:abed@abedbarakat.me">Email</a><a class="av-link" href="https://www.linkedin.com/in/abed-alrahman-barakat-16aa593ba" target="_blank" rel="noopener">LinkedIn</a><a class="av-link" href="cv-it.pdf?v=20261125" download>'+(A.cv||"CV (PDF)")+'</a></div></div>'
   +'</div>'
   +'<svg class="sig av-rev" style="--d:.7s" viewBox="0 0 240 90" aria-hidden="true"><path d="M22,64 C14,44 30,18 40,24 C50,30 36,58 28,66 C40,56 48,50 56,52 M64,22 C60,40 58,54 58,62 C64,50 76,46 77,54 C78,62 66,68 61,62 M88,56 C98,54 102,46 95,45 C88,44 84,54 90,60 C96,64 104,60 108,56 M136,20 C130,40 127,54 127,62 C132,50 142,44 145,52 C147,59 138,66 131,60"/><path d="M16,78 C70,86 150,82 224,64"/></svg>'
   +'</div></div>';
@@ -825,7 +870,7 @@ function openProject(id){
  const idx=PROJECTS.indexOf(p);const next=PROJECTS[(idx+1)%PROJECTS.length];
  let links="";
  if(p.private){links='<span class="d-link ghost">'+ICN.lock+' '+U.privateRepo+'</span>';}
- else{links='<a class="d-link" href="'+p.github+'" target="_blank" rel="noopener">'+ICN.gh+' '+U.viewGithub+'</a>';}
+ else if(p.github){links='<a class="d-link" href="'+p.github+'" target="_blank" rel="noopener">'+ICN.gh+' '+U.viewGithub+'</a>';}
  if(p.demo){links+='<a class="d-link" href="'+p.demo+'" target="_blank" rel="noopener">'+ICN.arrow+' '+U.liveDemo+'</a>';}
  if(p.download){links+='<a class="d-link" href="'+p.download+'" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:15px;height:15px"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> '+(U.download||"Download")+'</a>';}
  const meta=[[U.year,p.year],[U.role,t.role],[U.context,t.context]].map(r=>'<div class="meta"><span class="k">'+r[0]+'</span><span class="v">'+r[1]+'</span></div>').join("");
